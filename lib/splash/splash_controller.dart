@@ -29,10 +29,7 @@ class SplashController extends GetxController {
 
 
   Future<void> _navigateNext() async {
-    // 1. Wait for 2-3 seconds for branding
     await Future.delayed(const Duration(seconds: 3));
-
-    // 2. Check if user is logged in
     bool loggedIn = await _storage.isLoggedIn();
 
     if(loggedIn) {
@@ -41,14 +38,11 @@ class SplashController extends GetxController {
       print("Navigation sequence started...");
       await Future.delayed(Duration(seconds: 3));
       print("Attempting to go to login...");
-      Get.offAllNamed(AppRoutes.signup);
-      //Get.offAllNamed(AppRoutes.login);
+      // Get.offAllNamed(AppRoutes.signup);
+      Get.offAllNamed(AppRoutes.login);
     }
-
     await Future.delayed(const Duration(seconds: 2));
-
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-
   }
 
 }

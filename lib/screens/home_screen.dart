@@ -293,19 +293,23 @@
 // }
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:language_translator_app/models/language_model.dart'; // Use this consistently
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:translator/translator.dart';
+import '../service/google_translate_service.dart';
 import '../service/history_service.dart';
 import 'language_selection.dart';
 import 'object_translator_screen.dart';
 
 class HomeScreen extends StatefulWidget {
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
+
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -317,8 +321,6 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isListening = false;
   String _sourceText = "";
   String _translatedText = "";
-
-
   LanguageModel sourceLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
   LanguageModel targetLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
 
@@ -334,6 +336,8 @@ class _HomeScreenState extends State<HomeScreen> {
               _controller.text = val.recognizedWords;
               _sourceText = val.recognizedWords;
             });
+
+            print("final result ${val.finalResult}");
             if (val.finalResult) {
               setState(() => _isListening = false);
               _doTranslation();
@@ -341,25 +345,58 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         );
       }
-    } else {
+    }
+    else {
       setState(() => _isListening = false);
       _speech.stop();
     }
   }
 
+  // void _doTranslation() async {
+  //   if (_controller.text.isEmpty) return;
+  //
+  //   var translation = await translator.translate(
+  //       _controller.text,
+  //       from: sourceLang.code!, // Use the code from the selected object
+  //       to: targetLang.code!    // Use the code from the selected object
+  //   );
+  //
+  //   setState(() {
+  //     _sourceText = _controller.text;
+  //     _translatedText = translation.text;
+  //
+  //     HistoryService.saveTranslation(
+  //       source: _controller.text,
+  //       target: _translatedText,
+  //       sl: sourceLang.code!,
+  //       tl: targetLang.code!,
+  //     );
+  //   });
+  // }
+  //
 
   void _doTranslation() async {
-    if (_controller.text.isEmpty) return;
+    if(_controller.text.isEmpty) return;
+    if(sourceLang.code == targetLang.code) {
+      Fluttertoast.showToast(
+        msg: "Source and target languages cannot be the same",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+      );
+      return;
+    }
+    try {
 
-    var translation = await translator.translate(
-        _controller.text,
-        from: sourceLang.code!, // Use the code from the selected object
-        to: targetLang.code!    // Use the code from the selected object
-    );
+      final translatedText = await GoogleTranslateService.translate(
+        text: _controller.text,
+        from: sourceLang.code!,
+        to: targetLang.code!,
+      );
 
-    setState(() {
-      _sourceText = _controller.text;
-      _translatedText = translation.text;
+      setState(() {
+        _sourceText = _controller.text;
+        _translatedText = translatedText;
+      });
 
       HistoryService.saveTranslation(
         source: _controller.text,
@@ -367,7 +404,12 @@ class _HomeScreenState extends State<HomeScreen> {
         sl: sourceLang.code!,
         tl: targetLang.code!,
       );
-    });
+
+    } catch (e) {
+      setState(() {
+        _translatedText = "Translation not supported or failed";
+      });
+    }
   }
 
 
@@ -382,7 +424,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
   void _pickLanguage(bool isSource) async {
-    // 1. Navigate and wait for the result
     final LanguageModel? result = await Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => LanguageSelectionScreen()),
@@ -406,7 +447,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     if (Get.arguments != null) {
       isPremium = Get.arguments['isPremium'] ?? false;
@@ -419,7 +459,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(title:
           Padding(
-        padding: const EdgeInsets.only(top: 20.0), // Adds the space from top
+        padding: const EdgeInsets.only(top: 20.0),
         child: Image.asset(
           'assets/images/final_logo.png',
           height: 85,

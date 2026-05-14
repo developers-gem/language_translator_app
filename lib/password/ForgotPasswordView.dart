@@ -15,8 +15,7 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
     const accentOrange = Color(0xFFC67C4E);
     const softBg = Color(0xFFF8F9FD);
 
-    // If using a controller: final controller = Get.find<ForgotPasswordController>();
-    // For now, I'll use a dummy loading observable for the UI example
+
     final isLoading = false.obs; 
 
     return Scaffold(

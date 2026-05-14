@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/language_model.dart';
 import '../service/api_service.dart';
 
-
-
 class LanguageSelectionScreen extends StatefulWidget {
   @override
   _LanguageSelectionScreenState createState() => _LanguageSelectionScreenState();
@@ -16,6 +14,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   String _errorMessage = "";
   final TextEditingController _searchController = TextEditingController();
   List<LanguageModel> _filteredLanguages = [];
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +46,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     }
   }
 
-
   void _runFilter(String enteredKeyword) {
     List<LanguageModel> results = [];
     if (enteredKeyword.isEmpty) {
@@ -64,7 +62,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
       _filteredLanguages = results;
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +102,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
 
           // --- GRID LIST ---
           Expanded(child: _buildBody()),
+
+          SizedBox(height: 35,)
         ],
       ),
     );
@@ -194,6 +193,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
               (lang.code ?? "??").toUpperCase(),
               style: TextStyle(color: Colors.grey, fontSize: 12),
             ),
+
+
           ],
         ),
       ),

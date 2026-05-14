@@ -13,6 +13,7 @@ import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:translator/translator.dart';
 import '../models/language.dart';
 import '../models/language_model.dart';
+import '../service/google_translate_service.dart';
 import 'language_selection.dart';
 
 class ObjectScreen extends StatefulWidget {
@@ -30,7 +31,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
   String _objectName = "Point at an object";
   bool _isProcessing = false;
 
-  LanguageModel targetLang = LanguageModel(name: "English", code: "en", locale: "en-US", flag: "https://flagcdn.com/w320/us.png", sId: '', iV: null);
+  LanguageModel targetLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
 
 
   late AnimationController _animationController;
@@ -85,11 +86,17 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
         String topLabel = labels.first.label;
 
         // 3. Translate
-        var translation = await _translator.translate(topLabel, to: targetLang.code!);
+        // var translation = await _translator.translate(topLabel, to: targetLang.code!);
+
+        var translation = await GoogleTranslateService.translate(
+          text: topLabel,
+          from: "",
+          to:  targetLang.code!,
+        );
 
         setState(() {
           _objectName = topLabel;
-          _translatedName = translation.text;
+          _translatedName = translation;
         });
 
 
@@ -102,6 +109,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
       setState(() => _isProcessing = false);
     }
   }
+
   void _openLanguagePicker() async {
 
     final result = await Navigator.push(
@@ -109,7 +117,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
       MaterialPageRoute(builder: (context) => LanguageSelectionScreen()),
     );
 
-    if (result != null && result is LanguageModel) {
+    if(result != null && result is LanguageModel) {
       setState(() {
         targetLang = result;
       });
@@ -192,40 +200,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
               ),
             ),
           ),
-          // Positioned(
-          //   top: 50,
-          //   left: 20,
-          //   right: 20,
-          //   child: Container(
-          //     padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-          //     decoration: BoxDecoration(
-          //       color: Colors.white.withOpacity(0.15),
-          //       borderRadius: BorderRadius.circular(15),
-          //       border: Border.all(color: Colors.white24),
-          //     ),
-          //     child: Row(
-          //       children: [
-          //         Icon(Icons.translate, color: Colors.white70, size: 20),
-          //         SizedBox(width: 10),
-          //         Text("To:", style: TextStyle(color: Colors.white70)),
-          //         Spacer(),
-          //         DropdownButton<Language>(
-          //           dropdownColor: Colors.black87,
-          //           value: targetLang,
-          //           underline: SizedBox(),
-          //           icon: Icon(Icons.keyboard_arrow_down, color: Colors.white),
-          //           onChanged: (lang) => setState(() => targetLang = lang!),
-          //           items: Language.all.map((l) => DropdownMenuItem(
-          //             value: l,
-          //             child: Text(l.name, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-          //           )).toList(),
-          //         ),
-          //       ],
-          //     ),
-          //   ),
-          // ),
 
-          // 4. Result Card (Animated for smoothness)
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
@@ -277,7 +252,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
                           : Icon(Icons.camera, size: 40, color: Colors.blueAccent),
                     ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 35),
 
                 ],
               ),

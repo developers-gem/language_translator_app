@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:avatar_glow/avatar_glow.dart';
 import 'package:translator/translator.dart';
 import '../models/language.dart';
 import '../models/language_model.dart';
+import '../service/google_translate_service.dart';
 import 'language_selection.dart'; // Ensure your Language model is here
 
 class VoiceScreen extends StatefulWidget {
@@ -36,18 +38,20 @@ class _VoiceScreenState extends State<VoiceScreen> {
               if (val.finalResult) {
                 setState(() => _isListening = false);
 
-                // 1. Translate recognized words
-                var translation = await translator.translate(
-                    val.recognizedWords,
-                    from: from.code!,
-                    to: to.code!
+
+
+
+                var translation = await GoogleTranslateService.translate(
+                  text: val.recognizedWords,
+                  from: from.code!,
+                  to:  to.code!,
                 );
 
-                // 2. Set TTS language and Speak back
-                await _tts.setLanguage(to.locale!);
-                await _tts.speak(translation.text);
 
-                setState(() { _text = translation.text; });
+                await _tts.setLanguage(to.locale!);
+                await _tts.speak(translation);
+
+                setState(() { _text = translation; });
               }
             }
         );
@@ -57,6 +61,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
       _speech.stop();
     }
   }
+
 
   void _swapLanguages() {
     setState(() {
@@ -121,6 +126,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
       ),
     );
   }
+
   void _openLanguagePicker(bool isFirst) async {
     // 1. Open the selection screen and wait for the LanguageModel object
     final result = await Navigator.push(
@@ -139,45 +145,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
       });
     }
   }
-  // Widget _dropdown(bool isSource) {
-  //
-  //   LanguageModel current = isSource ? sourceLang : targetLang;
-  //
-  //   String displayName = (current.name == null || current.name!.isEmpty)
-  //       ? "Select Language"
-  //       : current.name.toString();
-  //
-  //   return InkWell(
-  //     onTap: () => _pickLanguage(isSource),
-  //     child: Padding(
-  //       padding: EdgeInsets.symmetric(vertical: 12,),
-  //       child:
-  //
-  //       Row(
-  //         mainAxisSize: MainAxisSize.min,
-  //         children: [
-  //           // Display the name from the selected LanguageModel object
-  //           Flexible(
-  //             child: Text(
-  //               displayName,
-  //               textAlign: TextAlign.center, // Optional: centers text if it goes to 2nd line
-  //               style: TextStyle(
-  //                 fontWeight: FontWeight.bold,
-  //                 color: Colors.blueAccent,
-  //                 fontSize: 14,
-  //               ),
-  //               softWrap: true,    // Allows wrapping
-  //               maxLines: 2,       // Limits to 2 lines
-  //               overflow: TextOverflow.ellipsis, // Adds "..." if it exceeds 2 lines
-  //             ),
-  //           ),
-  //
-  //           Icon(Icons.arrow_drop_down, color: Colors.blueAccent),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
+
   Widget _languagePicker(bool isFirst) {
     // Determine which language to show based on the boolean
     LanguageModel current = isFirst ? langA : langB;

@@ -10,14 +10,35 @@ import '../profile_screen/model/profile.dart';
 
 class ApiService {
   // final StorageService _storage;
+  // https://api.mothertonguetranslator.com/api/auth/signup
 
-
-  final Dio _dio = Dio(BaseOptions(
-    baseUrl: 'https://language-backend-f9qf.onrender.com/api',
-    connectTimeout: const Duration(seconds: 10),
-    receiveTimeout: const Duration(seconds: 10),
-    headers: {'Accept': 'application/json'},
+  // final Dio _dio = Dio(BaseOptions(
+  //   baseUrl: 'https://api.mothertonguetranslator.com/api',
+  //   connectTimeout: const Duration(seconds: 10),
+  //   receiveTimeout: const Duration(seconds: 10),
+  //   headers: {
+  //        'Accept': 'application/json',
+  //        'Content-Type': 'application/json',
+  //   },
+  // ));
+  final Dio _dio = Dio(
+    BaseOptions(
+      baseUrl: 'https://api.mothertonguetranslator.com/api',
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      validateStatus: (status) => status != null && status < 600,
+    ),
+  )..interceptors.add(LogInterceptor(
+    requestBody: true,
+    responseBody: true,
+    error: true,
   ));
+
+
 
   final StorageService _storage = Get.find<StorageService>();
 
@@ -72,14 +93,49 @@ class ApiService {
     }
   }
 
-
-
   Future<Response> signUp(Map<String, dynamic> data) async {
     try {
-      return await _dio.post('/auth/signup', data: data);
+      final response = await _dio.post("/auth/signup", data: data);
+      print("SIGNUP STATUS: ${response.statusCode}");
+      print("SIGNUP BODY: ${response.data}");
+      return response;
     } on DioException catch (e) {
-      // Extract error message from server response
-      throw e.response?.data['message'] ?? "Registration failed. Please try again.";
+      print("STATUS CODE: ${e.response?.statusCode}");
+      print("ERROR BODY: ${e.response?.data}");
+      rethrow; // rethrow so the controller can handle it
     }
   }
+
+  // Future<Response> signUp(Map<String, dynamic> data) async {
+  //   try {
+  //     final response = await _dio.post(
+  //       '/auth/signup',
+  //       data: data,
+  //     );
+  //
+  //     print("SIGNUP SUCCESS: ${response.data}");
+  //
+  //     return response;
+  //
+  //   } on DioException catch (e) {
+  //
+  //     print("STATUS CODE: ${e.response?.statusCode}");
+  //     print("ERROR DATA: ${e.response?.data}");
+  //     print("ERROR DATA: ${e}");
+  //
+  //     throw e.response?.data['message'] ??
+  //         "Registration failed";
+  //   }
+  // }
+
+  // // https://api.mothertonguetranslator.com/api/auth/signup
+  // Future<Response> signUp(Map<String, dynamic> data) async {
+  //   try {
+  //     return await _dio.post('/auth/signup', data: data);
+  //   } on DioException catch (e) {
+  //
+  //     // Extract error message from server response
+  //     throw e.response?.data['message'] ?? "Registration failed. Please try again.";
+  //   }
+  // }
 }

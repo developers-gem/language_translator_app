@@ -147,35 +147,35 @@ class LoginView extends GetView<LoginController> {
                     const SizedBox(height: 20),
 
                     /// GUEST LOGIN
-                    // SizedBox(
-                    //   width: double.infinity,
-                    //   child: TextButton(
-                    //     onPressed: () {
-                    //       Get.offAllNamed(AppRoutes.home,
-                    //
-                    //         arguments: {
-                    //           'isPremium': false,
-                    //           // 'userName': 'John Doe',
-                    //           // 'userLanguage': 'Yoruba',
-                    //         },
-                    //       );
-                    //
-                    //
-                    //     //   if (Get.arguments != null) {
-                    //     //     isPremium = Get.arguments['isPremium'] ?? false;
-                    //     //     userName = Get.arguments['userName'] ?? "Guest";
-                    //     //   }
-                    //     },
-                    //     child: const Text(
-                    //       "Continue as Guest",
-                    //       style: TextStyle(
-                    //         color: accentOrange,
-                    //         fontWeight: FontWeight.bold,
-                    //         fontSize: 15,
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: TextButton(
+                        onPressed: () {
+                          Get.offAllNamed(AppRoutes.home,
+
+                            arguments: {
+                              'isPremium': false,
+                              // 'userName': 'John Doe',
+                              // 'userLanguage': 'Yoruba',
+                            },
+                          );
+
+
+                        //   if (Get.arguments != null) {
+                        //     isPremium = Get.arguments['isPremium'] ?? false;
+                        //     userName = Get.arguments['userName'] ?? "Guest";
+                        //   }
+                        },
+                        child: const Text(
+                          "Continue as Guest",
+                          style: TextStyle(
+                            color: accentOrange,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

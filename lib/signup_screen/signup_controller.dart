@@ -11,6 +11,7 @@ class SignUpController extends GetxController {
   final dobController = TextEditingController();
   final passwordController = TextEditingController();
 
+  RxBool isPasswordHidden = true.obs;
   // Observables
   var isLoading = false.obs;
   var selectedGender = "".obs; // "male" or "female"
@@ -45,7 +46,7 @@ class SignUpController extends GetxController {
       emailError.value = "";
     }
 
-    if (passwordController.text.length < 6) {
+    if(passwordController.text.length < 6) {
       passwordError.value = "Password must be at least 6 characters";
       valid = false;
     } else {
@@ -59,29 +60,33 @@ class SignUpController extends GetxController {
   }
 
   //API Submission Logic
+
   Future<void> validateAndSubmit() async {
-    if(!_isValid()) return;
+    if (!_isValid()) return;
     try {
       isLoading.value = true;
       final Map<String, dynamic> signupData = {
         "name": nameController.text.trim(),
         "email": emailController.text.trim(),
         "gender": selectedGender.value,
-        "dob": dobController.text.trim(),
-        "password": passwordController.text,
+        "dob": dobController.text.trim(), // ⚠️ Confirm format with API docs
+        "password": passwordController.text.trim(),
       };
+
+      print("SENDING DATA: $signupData"); // Debug: see what you're sending
 
       final response = await _apiService.signUp(signupData);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.snackbar("Success", "Account created successfully!",
             backgroundColor: Colors.green, colorText: Colors.white);
-        print("Error response"+ response.data);
-        // Navigate to Login or Dashboard
         Get.offAllNamed('/login');
-      }
-      else{
-        print("Error response"+ response.data+ "status code"+ response.statusCode.toString());
+      } else {
+        final errorMsg = response.data is Map
+            ? (response.data['msg'] ?? 'Signup failed')
+            : response.data.toString();
+        Get.snackbar("Error", errorMsg,
+            backgroundColor: Colors.red, colorText: Colors.white);
       }
     } catch (e) {
       Get.snackbar("Error", e.toString(),
