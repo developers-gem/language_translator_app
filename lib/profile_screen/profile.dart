@@ -5,10 +5,10 @@ import 'package:language_translator_app/service/storage_service.dart';
 import '../app_routes.dart';
 import 'model/profile.dart';
 class ProfileScreen extends StatelessWidget {
+
   final controller = Get.put(ProfileController());
-
-
   StorageService _storageService=StorageService();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

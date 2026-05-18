@@ -7,8 +7,7 @@ import 'signup_controller.dart';
 
 class SignUpView extends GetView<SignUpController> {
 
-   SignUpView({super.key});
-
+  SignUpView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +15,6 @@ class SignUpView extends GetView<SignUpController> {
     const primaryNavy = Color(0xFF1565C0);
     const accentOrange = Color(0xFFC67C4E);
     const softBg = Color(0xFFF8F9FD);
-
     return Scaffold(
       backgroundColor: softBg,
       body: SingleChildScrollView(
@@ -112,9 +110,9 @@ class SignUpView extends GetView<SignUpController> {
                       hint: 'Enter your full name',
                       errorText: controller.nameError.value,
                     )),
-
                     const SizedBox(height: 20),
                     _buildLabel("EMAIL ADDRESS"),
+
                     Obx(() => AppTextField(
                       controller: controller.emailController,
                       hint: 'example@mail.com',
@@ -124,6 +122,7 @@ class SignUpView extends GetView<SignUpController> {
 
                     _buildLabel("GENDER (OPTIONAL)"),
                     const SizedBox(height: 8),
+
                     Obx(() => Row(
                       children: [
                         _genderOption("Male", "male", Icons.male),
@@ -257,7 +256,6 @@ class SignUpView extends GetView<SignUpController> {
   Widget _genderOption(String title, String value, IconData icon) {
     bool isSelected = controller.selectedGender.value == value;
     const accentOrange = Color(0xFFC67C4E);
-
     return Expanded(
       child: GestureDetector(
         onTap: () => controller.selectGender(value),
@@ -290,15 +288,17 @@ class SignUpView extends GetView<SignUpController> {
         ),
       ),
     );
-   }
   }
+
+  }
+
 
   void openDatePickerBottomSheet({
     required BuildContext context,
     required Function(String) onDateSelected,
   }) async {
-    // Current date to start with
-    DateTime initialDate = DateTime.now().subtract(const Duration(days: 365 * 18)); // Default to 18 years ago
+
+    DateTime initialDate = DateTime.now().subtract(const Duration(days: 365 * 18));
 
     final DateTime? picked = await showDatePicker(
       context: context,
@@ -309,13 +309,13 @@ class SignUpView extends GetView<SignUpController> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFFC67C4E), // Header background color
-              onPrimary: Colors.white,    // Header text color
-              onSurface: Color(0xFF2D3A5F), // Body text color
+              primary: Color(0xFFC67C4E),
+              onPrimary: Colors.white,
+              onSurface: Color(0xFF2D3A5F),
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFFC67C4E), // Button text color
+                foregroundColor: const Color(0xFFC67C4E),
               ),
             ),
           ),
@@ -324,13 +324,11 @@ class SignUpView extends GetView<SignUpController> {
       },
     );
 
-    if (picked != null) {
+    if(picked != null) {
       String formattedDate =
           "${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}";
-
       onDateSelected(formattedDate);
     }
-
     // if (picked != null) {
     //   // Format date as DD-MM-YYYY
     //   String formattedDate = "${picked.day.toString().padLeft(2, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.year}";

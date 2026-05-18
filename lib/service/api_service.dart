@@ -9,7 +9,7 @@ import '../models/language_model.dart';
 import '../profile_screen/model/profile.dart';
 
 class ApiService {
-  // final StorageService _storage;
+
   // https://api.mothertonguetranslator.com/api/auth/signup
 
   // final Dio _dio = Dio(BaseOptions(
@@ -42,8 +42,6 @@ class ApiService {
 
   final StorageService _storage = Get.find<StorageService>();
 
-  // final StorageService _storage = Get.find<StorageService>();
-  // ApiService(this._storage);
 
   Future<Response> login(String email, String password) async {
     try {
@@ -106,36 +104,5 @@ class ApiService {
     }
   }
 
-  // Future<Response> signUp(Map<String, dynamic> data) async {
-  //   try {
-  //     final response = await _dio.post(
-  //       '/auth/signup',
-  //       data: data,
-  //     );
-  //
-  //     print("SIGNUP SUCCESS: ${response.data}");
-  //
-  //     return response;
-  //
-  //   } on DioException catch (e) {
-  //
-  //     print("STATUS CODE: ${e.response?.statusCode}");
-  //     print("ERROR DATA: ${e.response?.data}");
-  //     print("ERROR DATA: ${e}");
-  //
-  //     throw e.response?.data['message'] ??
-  //         "Registration failed";
-  //   }
-  // }
 
-  // // https://api.mothertonguetranslator.com/api/auth/signup
-  // Future<Response> signUp(Map<String, dynamic> data) async {
-  //   try {
-  //     return await _dio.post('/auth/signup', data: data);
-  //   } on DioException catch (e) {
-  //
-  //     // Extract error message from server response
-  //     throw e.response?.data['message'] ?? "Registration failed. Please try again.";
-  //   }
-  // }
 }

@@ -304,9 +304,7 @@ import '../service/google_translate_service.dart';
 import '../service/history_service.dart';
 import 'language_selection.dart';
 import 'object_translator_screen.dart';
-
 class HomeScreen extends StatefulWidget {
-
   @override
   _HomeScreenState createState() => _HomeScreenState();
 
@@ -412,16 +410,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-
   void _speak(String text, String? locale) async {
     if (locale == null) return;
     await _tts.setLanguage(locale);
     await _tts.speak(text);
   }
-
-
-
-
 
   void _pickLanguage(bool isSource) async {
     final LanguageModel? result = await Navigator.push(
@@ -457,7 +450,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title:
+      appBar:AppBar(title:
           Padding(
         padding: const EdgeInsets.only(top: 20.0),
         child: Image.asset(

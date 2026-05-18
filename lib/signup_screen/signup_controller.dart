@@ -5,7 +5,7 @@ import '../service/api_service.dart';
 class SignUpController extends GetxController {
   final ApiService _apiService = ApiService();
 
-  // Text Controllers
+  //Text Controllers
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final dobController = TextEditingController();
@@ -53,8 +53,7 @@ class SignUpController extends GetxController {
       passwordError.value = "";
     }
 
-    // Gender is marked as Optional in UI, but if you want to validate it:
-    // if (selectedGender.value.isEmpty) { genderError.value = "Select gender"; valid = false; }
+
 
     return valid;
   }
@@ -69,12 +68,10 @@ class SignUpController extends GetxController {
         "name": nameController.text.trim(),
         "email": emailController.text.trim(),
         "gender": selectedGender.value,
-        "dob": dobController.text.trim(), // ⚠️ Confirm format with API docs
+        "dob": dobController.text.trim(),
         "password": passwordController.text.trim(),
       };
-
-      print("SENDING DATA: $signupData"); // Debug: see what you're sending
-
+      print("SENDING DATA: $signupData");
       final response = await _apiService.signUp(signupData);
 
       if (response.statusCode == 200 || response.statusCode == 201) {

@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'splash_controller.dart';
 
 class SplashView extends GetView<SplashController> {
-  const SplashView({super.key});
 
+  const SplashView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +17,8 @@ class SplashView extends GetView<SplashController> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFC67C4E), // top brown
-              Color(0xFFE6B566), // bottom golden
+              Color(0xFFC67C4E),
+              Color(0xFFE6B566),
             ],
           ),
         ),
@@ -55,4 +55,6 @@ class SplashView extends GetView<SplashController> {
       ),
     );
   }
+
+
 }
