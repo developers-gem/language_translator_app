@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:language_translator_app/service/history_service.dart';
@@ -17,7 +19,7 @@ class HistoryScreen extends StatelessWidget {
         backgroundColor: primaryNavy,
         actions: [
           if(isPremium)
-             IconButton(icon: Icon(Icons.delete_sweep), onPressed: () => HistoryService.clearAll())
+             IconButton(icon: Icon(Icons.delete_sweep), onPressed: () => Get.find<HistoryService>().clearAll())
         ],
         centerTitle: true,
       ),
@@ -81,7 +83,7 @@ class HistoryScreen extends StatelessWidget {
                             padding: const EdgeInsets.only(bottom: 15),
                             child: Dismissible(
                               key: Key(item['time'].toString()),
-                              onDismissed: (dir) => HistoryService.deleteItem(originalIndex),
+                              onDismissed: (dir) => Get.find<HistoryService>().deleteItem(originalIndex),
                               background: Container(
                                 decoration: BoxDecoration(
                                   color: Colors.red,

@@ -1,12 +1,15 @@
 name: language_translator_app
 description: "A complete AI Language Translator app with Voice, Text, and OCR."
-version: 6.0.0+6
+version: 11.0.0+11
 publish_to: 'none'
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
+
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_launcher_icons: ^0.13.1
 
 
@@ -19,24 +22,30 @@ dependencies:
   get: ^4.7.3
   shared_preferences: ^2.2.2
 # google_mlkit_text_recognition: ^0.11.0
-  google_mlkit_text_recognition: ^0.13.0
-  google_mlkit_object_detection: ^0.12.0
+  google_mlkit_text_recognition: ^0.15.1
+  google_mlkit_object_detection: ^0.15.1
+  google_mlkit_image_labeling: ^0.14.2
   speech_to_text: ^7.3.0
   flutter_tts: ^4.2.5
-  purchases_flutter: ^10.0.1
-  camera: ^0.10.5+9
+# purchases_flutter: ^10.0.1
+# camera: ^0.10.5+9
+  camera: ^0.11.0
+# camera: ^0.10.0
+# camera: ^0.10.5+9
   flutter_native_splash: ^2.4.1
   avatar_glow: ^3.0.1
   provider: ^6.1.1
   path_provider: ^2.1.2
+  firebase_core: ^4.0.0
+  firebase_crashlytics: ^5.0.0
   fluttertoast: ^9.0.0
-  google_mlkit_image_labeling: ^0.12.0
+# camera_avfoundation: ^0.9.17+4
   hive_flutter: ^1.1.0
   intl: ^0.20.2
-
-
 flutter:
   uses-material-design: true
+  config:
+    enable-swift-package-manager: false
   assets:
     - assets/images/final_logo.png
     # or simply:
@@ -55,6 +64,7 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/final_logo.png"
+  remove_alpha_ios: true
   min_sdk_android: 21
   adaptive_icon_background: "#7b6659"
   adaptive_icon_foreground: "assets/images/final_logo.png"

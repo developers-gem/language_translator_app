@@ -13,7 +13,7 @@ class CameraScreen extends StatefulWidget {
 
 }
 
-class _CameraScreenState extends State<CameraScreen> {
+class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
    CameraController? _controller;
    //final TextRecognizer _textRecognizer = TextRecognizer();
 
@@ -28,18 +28,67 @@ class _CameraScreenState extends State<CameraScreen> {
    LanguageModel targetLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
 
 
+   bool _hasError = false;
+   String _errorMessage = "";
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initCamera();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _controller?.dispose();
+    _textRecognizer.close();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final CameraController? cameraController = _controller;
+
+    if (cameraController == null || !cameraController.value.isInitialized) {
+      return;
+    }
+
+    if (state == AppLifecycleState.inactive) {
+      _controller?.dispose();
+      _controller = null;
+      if (mounted) {
+        setState(() {});
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      _initCamera();
+    }
+  }
+
   void _initCamera() async {
-    final cameras = await availableCameras();
-    _controller = CameraController(cameras[0], ResolutionPreset.medium);
-    await _controller!.initialize();
-    if (!mounted) return;
-    setState(() {});
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _hasError = true;
+            _errorMessage = "No camera found on this device.";
+          });
+        }
+        return;
+      }
+      _controller = CameraController(cameras[0], ResolutionPreset.medium);
+      await _controller!.initialize();
+      if (!mounted) return;
+      setState(() {});
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+          _errorMessage = "Failed to initialize camera: $e";
+        });
+      }
+    }
   }
 
   void _processImage() async {
@@ -85,12 +134,7 @@ class _CameraScreenState extends State<CameraScreen> {
     }
   }
 
-  @override
-  void dispose() {
-    _controller?.dispose();
-    _textRecognizer.close();
-    super.dispose();
-  }
+
 
   void _openLanguagePicker() async {
 
@@ -109,6 +153,21 @@ class _CameraScreenState extends State<CameraScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_hasError) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Text(
+              _errorMessage,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.red, fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+      );
+    }
+
     if (_controller == null || !_controller!.value.isInitialized) {
       return Scaffold(body: Center(child: CircularProgressIndicator()));
     }

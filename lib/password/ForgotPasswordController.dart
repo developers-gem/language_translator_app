@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../service/api_service.dart';
+
 class ForgotPasswordController extends GetxController {
   // Text Controller
   final emailController = TextEditingController();
-
-  // Observable states for UI updates
+  final ApiService _apiService = ApiService();
+  //Observable states for UI updates
   var isLoading = false.obs;
   var emailError = "".obs;
 
@@ -30,34 +32,30 @@ class ForgotPasswordController extends GetxController {
     try {
       isLoading.value = true;
 
-      // --- REPLACE WITH YOUR ACTUAL API CALL ---
-      // Example using a hypothetical ApiService or GetConnect:
-      /*
-      var response = await _apiProvider.post(
-        '/auth/forgot-password', 
-        {'email': emailController.text.trim()}
-      );
-      */
-
-      // Simulating API delay
-      await Future.delayed(const Duration(seconds: 2));
-      bool isSuccess = true; // Replace with actual response check: response.statusCode == 200
-
-      if (isSuccess) {
+      final response = await _apiService.resetPassword(emailController.text.toString().trim());
+      //await Future.delayed(const Duration(seconds: 1));
+      if (response.statusCode == 200) {
+        print("forgot password ${response}");
         Get.snackbar(
           "Success",
           "Password reset link sent to your email",
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green.withOpacity(0.8),
           colorText: Colors.white,
           margin: const EdgeInsets.all(15),
         );
-        
-        // Optionally navigate back or to an OTP screen
-        // Get.toNamed(AppRoutes.otpVerification);
-      } else {
-        emailError.value = "User not found with this email";
       }
+      else{
+
+        emailError.value = "User not found with this email";
+        print("else forgot password ${response}");
+      }
+
+    // Simulating API delay
+
+      // bool isSuccess = true; // Replace with actual response check: response.statusCode == 200
+
+
     } catch (e) {
       Get.snackbar(
         "Error",

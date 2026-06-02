@@ -1,10 +1,8 @@
 import 'package:get/get.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 import '../service/api_service.dart';
 import 'model/profile.dart';
 
 class ProfileController extends GetxController {
-
   final ApiService _apiService = ApiService();
 
   // Observables
@@ -27,8 +25,8 @@ class ProfileController extends GetxController {
       userProfile.value = profile;
 
       // 2. Fetch Subscription from RevenueCat
-      CustomerInfo customerInfo = await Purchases.getCustomerInfo();
-      isPremium.value = customerInfo.entitlements.all["premium"]?.isActive ?? false;
+      // CustomerInfo customerInfo = await Purchases.getCustomerInfo();
+      // isPremium.value = customerInfo.entitlements.all["premium"]?.isActive ?? false;
 
     } catch (e) {
       print("Error loading profile: $e");

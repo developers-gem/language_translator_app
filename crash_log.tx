@@ -1,0 +1,9 @@
+[  +47 ms] executing: sysctl hw.optional.arm64
+[   +7 ms] Exit code 0 from: sysctl hw.optional.arm64
+[        ] hw.optional.arm64: 1
+[   +7 ms] Cannot specify arguments before a command.
+
+[   +1 ms] Run 'flutter -h' (or 'flutter <command> -h') for available flutter commands and options.
+[        ] Running 1 shutdown hook
+[        ] Shutdown hooks complete
+[        ] exiting with code 64

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:language_translator_app/history.dart';
 import 'package:language_translator_app/login_screen/login_controller.dart';
+import 'package:language_translator_app/password/ForgotPasswordController.dart';
 import 'package:language_translator_app/password/ForgotPasswordView.dart';
 import 'package:language_translator_app/screens/root_navigation.dart';
 import 'package:language_translator_app/signup_screen/signup_controller.dart';
@@ -13,8 +14,9 @@ import '../screens/object_translator_screen.dart';
 import 'app_routes.dart';
 import 'login_screen/login_view.dart';
 
-class AppPages {
+abstract class AppPages {
   static final pages = [
+
     GetPage(
       name: AppRoutes.splash,
       page: () => const SplashView(),
@@ -34,9 +36,9 @@ class AppPages {
     GetPage(
       name: AppRoutes.login,
       page: () => LoginView(),
-        binding: BindingsBuilder(() {
-          Get.put(LoginController());
-        })
+        // binding: BindingsBuilder(() {
+        //   Get.put(LoginController());
+        // })
     ),
     GetPage(
         name: AppRoutes.signup,
@@ -49,7 +51,7 @@ class AppPages {
         name: AppRoutes.forgotpassword,
         page: () => ForgotPasswordView(),
         binding: BindingsBuilder(() {
-          Get.put(SignUpController());
+          Get.put(ForgotPasswordController());
         })
     ),
 

@@ -220,7 +220,15 @@ class SignUpView extends GetView<SignUpController> {
                 const Text("Already have an account? ",
                     style: TextStyle(color: Colors.grey)),
                 GestureDetector(
-                  onTap: () => Get.offAllNamed(AppRoutes.login),
+                  onTap: () {
+
+                    if (Get.focusScope?.hasFocus ?? false) {
+                      Get.focusScope?.unfocus(); // Closes keyboard and removes focus
+                    }
+
+                    // Get.offAllNamed(AppRoutes.login);
+                    Get.offNamed(AppRoutes.login);
+                  },
                   child: const Text(
                     "Login",
                     style: TextStyle(

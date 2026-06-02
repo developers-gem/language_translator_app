@@ -77,7 +77,8 @@ class SignUpController extends GetxController {
       if (response.statusCode == 200 || response.statusCode == 201) {
         Get.snackbar("Success", "Account created successfully!",
             backgroundColor: Colors.green, colorText: Colors.white);
-        Get.offAllNamed('/login');
+        // Get.offAllNamed('/login');
+        Get.offAllNamed('/home');
       } else {
         final errorMsg = response.data is Map
             ? (response.data['msg'] ?? 'Signup failed')

@@ -5,12 +5,13 @@ import 'package:language_translator_app/service/storage_service.dart';
 import '../app_routes.dart';
 import 'model/profile.dart';
 class ProfileScreen extends StatelessWidget {
-
-  final controller = Get.put(ProfileController());
-  StorageService _storageService=StorageService();
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProfileController());
+    // final StorageService _storageService = StorageService();
+    final StorageService _storageService = Get.find<StorageService>();
     return Scaffold(
       backgroundColor: Colors.grey[100],
       body: Obx(() {
@@ -42,15 +43,15 @@ class ProfileScreen extends StatelessWidget {
 
                 _buildSectionTitle("Account Settings"),
 
-                _buildProfileItem(
-                  icon: Icons.star,
-                  color: Colors.amber,
-                  title: isPremium ? "Subscription Active" : "Upgrade to Premium",
-                  subtitle: isPremium ? "You are a Pro member" : "Remove ads & unlock features",
-                  onTap: () {
-
-                  },
-                ),
+                // _buildProfileItem(
+                //   icon: Icons.star,
+                //   color: Colors.amber,
+                //   title: isPremium ? "Subscription Active" : "Upgrade to Premium",
+                //   subtitle: isPremium ? "You are a Pro member" : "Remove ads & unlock features",
+                //   onTap: () {
+                //
+                //   },
+                // ),
                 _buildProfileItem(
                   icon: Icons.history,
                   color: Colors.purple,
@@ -73,9 +74,14 @@ class ProfileScreen extends StatelessWidget {
                   icon: Icons.logout,
                   color: Colors.red,
                   title: "Logout",
-                  onTap: () {
-                    _storageService.clearAuthData();
+                  onTap: () async {
+
+                    await _storageService.clearAuthData();
+                    print(await _storageService.getAuthToken());
                     Get.offAllNamed(AppRoutes.login);
+
+                    // _storageService.clearAuthData();
+                    // Get.offAllNamed(AppRoutes.login);
 
                   },
                 ),

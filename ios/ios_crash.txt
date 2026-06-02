@@ -1,0 +1,56 @@
+Changing current working directory to: /Users/admin/Documents/mother_tongue_app/language_translator_app
+The following plugins do not support Swift Package Manager for ios:
+  - google_mlkit_text_recognition
+  - google_mlkit_commons
+  - google_mlkit_object_detection
+  - google_mlkit_image_labeling
+  - fluttertoast
+  - flutter_tts
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+The following plugins do not support Swift Package Manager for macos:
+  - flutter_tts
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+Launching lib/main.dart on Padam i’phone  in debug mode...
+To ensure your app continues to launch on upcoming iOS versions, UIScene lifecycle support will soon be required. Please see https://flutter.dev/to/uiscene-migration for the migration guide.
+
+Automatically signing iOS for device deployment using specified development team in Xcode project: 5X5577FH6Y
+The following target(s) do not support arm64 architecture, which is a requirement for Apple Silicon iOS 26+ simulators:
+  - GoogleMLKit (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLImage (transitive dependency of Flutter plugin google_mlkit_commons)
+  - MLKitCommon (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLKitImageLabeling (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLKitImageLabeling-MLKitImageLabelingResources (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLKitImageLabelingCommon (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLKitImageLabelingCustom (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+  - MLKitObjectDetection (transitive dependency of Flutter plugin google_mlkit_object_detection)
+  - MLKitObjectDetection-MLKitObjectDetectionResources (transitive dependency of Flutter plugin google_mlkit_object_detection)
+  - MLKitObjectDetectionCommon (transitive dependency of Flutter plugin google_mlkit_object_detection)
+  - MLKitObjectDetectionCommon-MLKitObjectDetectionCommonResources (transitive dependency of Flutter plugin google_mlkit_object_detection)
+  - MLKitObjectDetectionCustom (transitive dependency of Flutter plugin google_mlkit_object_detection)
+  - MLKitVision (transitive dependency of Flutter plugin google_mlkit_commons)
+  - MLKitVisionKit (transitive dependency of Flutter plugin google_mlkit_image_labeling)
+
+Please contact plugin maintainers to request arm64 support to continue to be able to use the plugin on a simulator.
+Running pod install...                                           1,558ms
+Running Xcode build...                                          
+Xcode build done.                                           44.0s
+Installing and launching...                                     
+[UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+Installing and launching...                                        25.5s
+flutter: ✓ StorageService ready
+[ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+flutter: ✓ HistoryService ready
+[ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+Syncing files to device Padam i’phone ...                          404ms
+
+Flutter run key commands.
+r Hot reload. 🔥🔥🔥
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on Padam i’phone  is available at: http://127.0.0.1:63650/UTrflna4ykM=/
+The Flutter DevTools debugger and profiler on Padam i’phone  is available at: http://127.0.0.1:63650/UTrflna4ykM=/devtools/?uri=ws://127.0.0.1:63650/UTrflna4ykM=/ws
+Lost connection to device.

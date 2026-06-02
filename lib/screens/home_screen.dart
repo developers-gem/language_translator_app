@@ -292,9 +292,12 @@
 //
 // }
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:language_translator_app/models/language_model.dart'; // Use this consistently
 import 'package:speech_to_text/speech_to_text.dart';
@@ -319,6 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isListening = false;
   String _sourceText = "";
   String _translatedText = "";
+
   LanguageModel sourceLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
   LanguageModel targetLang = LanguageModel(name: "", code: "", locale: "", flag: "", sId: '', iV: null);
 
@@ -396,17 +400,39 @@ class _HomeScreenState extends State<HomeScreen> {
         _translatedText = translatedText;
       });
 
-      HistoryService.saveTranslation(
+
+      _hideKeyboard();
+
+      // HistoryService.saveTranslation(
+      //   source: _controller.text,
+      //   target: _translatedText,
+      //   sl: sourceLang.code!,
+      //   tl: targetLang.code!,
+      // );
+
+      Get.find<HistoryService>().saveTranslation(
         source: _controller.text,
         target: _translatedText,
         sl: sourceLang.code!,
         tl: targetLang.code!,
       );
-
     } catch (e) {
       setState(() {
         _translatedText = "Translation not supported or failed";
       });
+    }
+  }
+
+  void _hideKeyboard() {
+    if (Platform.isIOS) {
+      // Native iOS approach: directly tells the platform to hide the input
+      // This mirrors calling [UIView endEditing:YES] / resignFirstResponder
+      SystemChannels.textInput.invokeMethod('TextInput.hide');
+      // Also clear the focus so the cursor doesn't remain active
+      FocusManager.instance.primaryFocus?.unfocus();
+    } else {
+      // Android: removing focus hides the keyboard
+      // FocusManager.instance.primaryFocus?.unfocus();
     }
   }
 

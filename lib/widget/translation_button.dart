@@ -24,11 +24,11 @@ class TranslationButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: color ?? const Color(0xFFC67C4E), // Your theme color
+          backgroundColor: color ?? const Color(0xFFC67C4E),
           foregroundColor: Colors.white,
           disabledBackgroundColor: const Color(0xFFC67C4E).withOpacity(0.6),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(50), // Rounded capsule shape
+            borderRadius: BorderRadius.circular(50),
           ),
           elevation: 0,
         ),

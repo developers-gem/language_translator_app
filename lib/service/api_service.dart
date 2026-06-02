@@ -9,7 +9,6 @@ import '../models/language_model.dart';
 import '../profile_screen/model/profile.dart';
 
 class ApiService {
-
   // https://api.mothertonguetranslator.com/api/auth/signup
 
   // final Dio _dio = Dio(BaseOptions(
@@ -21,6 +20,7 @@ class ApiService {
   //        'Content-Type': 'application/json',
   //   },
   // ));
+
   final Dio _dio = Dio(
     BaseOptions(
       baseUrl: 'https://api.mothertonguetranslator.com/api',
@@ -38,8 +38,6 @@ class ApiService {
     error: true,
   ));
 
-
-
   final StorageService _storage = Get.find<StorageService>();
 
 
@@ -55,6 +53,19 @@ class ApiService {
       throw e.response?.data['message'] ?? "Connection Error";
     }
   }
+
+  Future<Response> resetPassword(String email) async {
+    try {
+
+      return await _dio.post('/auth/forgot-password', data: {
+        'email': email,
+      });
+
+    } on DioException catch (e) {
+      throw e.response?.data['message'] ?? "Connection Error";
+    }
+  }
+
 
   Future<List<LanguageModel>> fetchLanguages() async {
     try {

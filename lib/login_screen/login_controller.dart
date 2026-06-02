@@ -1,22 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../service/api_service.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
 import '../service/storage_service.dart';
 
 class LoginController extends GetxController {
   final ApiService _apiService = ApiService();
 
   // Text Controllers
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  final StorageService _storage = StorageService();
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+  // final StorageService _storage = StorageService();
+
+  final StorageService _storage = Get.find<StorageService>();
   // Observables
   var isLoading = false.obs;
   var emailError = "".obs;
   var passwordError = "".obs;
+  var isPasswordVisible = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    initializeControllers();
+  }
+
+  // Initialize TextEditingControllers
+  void initializeControllers() {
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+  }
 
   // Validation Logic
   bool _isValid() {
@@ -66,9 +78,19 @@ class LoginController extends GetxController {
           await _storage.saveLoginStatus(true,token:response.data['token']);
           Get.snackbar("Success", "Login successful",
               backgroundColor: Colors.green, colorText: Colors.white);
-          Get.offAllNamed('/home'); // Your Home Route
+          Get.offAllNamed('/home');
+        }
+        else{
+
+          final errorMsg = response.data is Map
+              ? (response.data['msg'] ?? 'Login failed')
+              : response.data.toString();
+          Get.snackbar("Error", errorMsg,
+              backgroundColor: Colors.red, colorText: Colors.white);
         }
       } catch (e) {
+        print("Error ${e.toString()}");
+
         Get.snackbar("Error", e.toString(),
             backgroundColor: Colors.red, colorText: Colors.white);
       } finally {
@@ -77,86 +99,17 @@ class LoginController extends GetxController {
     }
   }
 
+
+
   @override
   void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
+    // Don't dispose here - let the widget handle it
     super.onClose();
   }
+
+  // Manual disposal method to be called when needed
+  void disposeControllers() {
+    emailController.dispose();
+    passwordController.dispose();
+  }
 }
-// class LoginController extends GetxController {
-//   final ApiService _apiService = ApiService();
-//
-//   // Text Controllers
-//   final emailController = TextEditingController();
-//   final passwordController = TextEditingController();
-//
-//   // Observables for Loading and Errors
-//   var isLoading = false.obs;
-//   var emailError = "".obs;
-//   var passwordError = "".obs;
-//
-//   // Validation Logic
-//   bool _isValid() {
-//     bool valid = true;
-//
-//     if (emailController.text.isEmpty) {
-//       emailError.value = "Email is required";
-//       valid = false;
-//     } else if (!GetUtils.isEmail(emailController.text)) {
-//       emailError.value = "Enter a valid email";
-//       valid = false;
-//     } else {
-//       emailError.value = "";
-//     }
-//
-//     if (passwordController.text.isEmpty) {
-//       passwordError.value = "Password is required";
-//       valid = false;
-//     } else if (passwordController.text.length < 6) {
-//       passwordError.value = "Password must be at least 6 characters";
-//       valid = false;
-//     } else {
-//       passwordError.value = "";
-//     }
-//
-//     return valid;
-//   }
-//
-//   // API Call logic
-//   Future<void> login() async {
-//     if (!_isValid()) return;
-//
-//     try {
-//       isLoading.value = true;
-//
-//       final response = await _apiService.login(
-//         emailController.text.trim(),
-//         passwordController.text.trim(),
-//       );
-//
-//       if (response.statusCode == 200) {
-//         // Handle Success (e.g., save token, navigate to home)
-//         String token = response.data['token'];
-//         // Example: StorageService.to.saveToken(token);
-//
-//         Get.snackbar("Success", "Login Successful",
-//             backgroundColor: Colors.green, colorText: Colors.white);
-//
-//         Get.offAllNamed('/bottomNav'); // Navigate to main screen
-//       }
-//     } catch (e) {
-//       Get.snackbar("Login Failed", e.toString(),
-//           backgroundColor: Colors.red, colorText: Colors.white);
-//     } finally {
-//       isLoading.value = false;
-//     }
-//   }
-//
-//   @override
-//   void onClose() {
-//     emailController.dispose();
-//     passwordController.dispose();
-//     super.onClose();
-//   }
-// }

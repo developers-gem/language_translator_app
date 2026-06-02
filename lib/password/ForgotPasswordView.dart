@@ -11,7 +11,8 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
   @override
   Widget build(BuildContext context) {
     // Theme Colors
-    const primaryNavy = Color(0xFF2D3A5F);
+    // const primaryNavy = Color(0xFF2D3A5F);
+    const primaryNavy = Color(0xFF1565C0);
     const accentOrange = Color(0xFFC67C4E);
     const softBg = Color(0xFFF8F9FD);
 
@@ -38,26 +39,33 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                     ),
                   ),
                 ),
+
                 SafeArea(
                   child: Column(
                     children: [
                       const SizedBox(height: 30),
                       Center(
-                        child: Container(
+                        child:Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
                                 color: Colors.white.withOpacity(0.2), width: 2),
                           ),
-                          child: const CircleAvatar(
+                          child:CircleAvatar(
                             radius: 50,
                             backgroundColor: Colors.white,
-                            child: Icon(
-                              Icons.lock_reset_rounded,
-                              size: 50,
-                              color: primaryNavy,
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Image.asset('assets/images/mainLogo.png',
+                                  fit: BoxFit.contain),
                             ),
+                            // Icon(
+                            //   Icons.lock_reset_rounded,
+                            //   size: 50,
+                            //   color: primaryNavy,
+                            // ),
+
                           ),
                         ),
                       ),
@@ -82,16 +90,18 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 10),
                     ],
                   ),
                 ),
+
                 // Back Button
-                SafeArea(
-                  child: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
-                    onPressed: () => Get.back(),
-                  ).marginOnly(left: 10, top: 10),
-                ),
+                // SafeArea(
+                //   child: IconButton(
+                //     icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+                //     onPressed: () => Get.back(),
+                //   ).marginOnly(left: 10, top: 10),
+                // ),
               ],
             ),
 
@@ -124,16 +134,19 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                     ),
                     const SizedBox(height: 35),
 
+
+
                     /// SEND BUTTON
                     Obx(() => TranslationButton(
                           isLoading: isLoading.value,
                           title: "SEND RESET LINK",
-                          onTap: isLoading.value
+                          onTap: controller.isLoading.value
                               ? null
                               : () {
-                                  // controller.sendResetLink();
+                                      controller.sendResetLink();
                                 },
                         )),
+
                     const SizedBox(height: 10),
                   ],
                 ),

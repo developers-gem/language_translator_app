@@ -1,27 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'; // For HapticFeedback
 import 'package:camera/camera.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:translator/translator.dart';
-import '../models/language.dart';
-
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // For HapticFeedback
-import 'package:camera/camera.dart';
-import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
-import 'package:translator/translator.dart';
-import '../models/language.dart';
 import '../models/language_model.dart';
 import '../service/google_translate_service.dart';
 import 'language_selection.dart';
+
 
 class ObjectScreen extends StatefulWidget {
   @override
   _ObjectScreenState createState() => _ObjectScreenState();
 }
 
-class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderStateMixin {
+class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   CameraController? _controller;
   final ImageLabeler _labeler = ImageLabeler(options: ImageLabelerOptions(confidenceThreshold: 0.4));
 
@@ -36,16 +29,38 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
 
   late AnimationController _animationController;
   late ObjectDetector _objectDetector;
+  bool _hasError = false;
+  String _errorMessage = "";
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initCamera();
     _initObjectDetector();
     _animationController = AnimationController(
       vsync: this,
       duration: Duration(seconds: 2),
     )..repeat(reverse: true);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final CameraController? cameraController = _controller;
+
+    if (cameraController == null || !cameraController.value.isInitialized) {
+      return;
+    }
+
+    if (state == AppLifecycleState.inactive) {
+      _controller?.dispose();
+      _controller = null;
+      if (mounted) {
+        setState(() {});
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      _initCamera();
+    }
   }
 
   void _initObjectDetector() {
@@ -59,11 +74,29 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
   }
 
   void _initCamera() async {
-    final cameras = await availableCameras();
-    _controller = CameraController(cameras[0], ResolutionPreset.high, enableAudio: false);
-    await _controller!.initialize();
-    if (!mounted) return;
-    setState(() {});
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _hasError = true;
+            _errorMessage = "No camera found on this device.";
+          });
+        }
+        return;
+      }
+      _controller = CameraController(cameras[0], ResolutionPreset.high, enableAudio: false);
+      await _controller!.initialize();
+      if (!mounted) return;
+      setState(() {});
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+          _errorMessage = "Failed to initialize camera: $e";
+        });
+      }
+    }
   }
 
 
@@ -126,6 +159,22 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
   }
   @override
   Widget build(BuildContext context) {
+    if (_hasError) {
+      return Scaffold(
+        backgroundColor: Colors.black,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Text(
+              _errorMessage,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.red, fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+      );
+    }
+
     if (_controller == null || !_controller!.value.isInitialized) {
       return Scaffold(backgroundColor: Colors.black, body: Center(child: CircularProgressIndicator()));
     }
@@ -265,6 +314,7 @@ class _ObjectScreenState extends State<ObjectScreen> with SingleTickerProviderSt
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _animationController.dispose();
     _controller?.dispose();
     _labeler.close();
