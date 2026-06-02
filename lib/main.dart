@@ -15,6 +15,7 @@ Future<void> main() async {
    // Always enable edge-to-edge
    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
    // 🌍 Global white navigation bar
+
    SystemChrome.setSystemUIOverlayStyle(
      const SystemUiOverlayStyle(
        systemNavigationBarColor: Colors.white,
