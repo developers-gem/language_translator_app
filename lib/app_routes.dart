@@ -1,5 +1,6 @@
 // lib/routes/app_routes.dart
 class AppRoutes {
+
   // ================= AUTH =================
   static const String login = '/login';
   static const String signup = '/signup';

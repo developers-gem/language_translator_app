@@ -9,21 +9,12 @@ import '../models/language_model.dart';
 import '../profile_screen/model/profile.dart';
 
 class ApiService {
-  // https://api.mothertonguetranslator.com/api/auth/signup
-
-  // final Dio _dio = Dio(BaseOptions(
-  //   baseUrl: 'https://api.mothertonguetranslator.com/api',
-  //   connectTimeout: const Duration(seconds: 10),
-  //   receiveTimeout: const Duration(seconds: 10),
-  //   headers: {
-  //        'Accept': 'application/json',
-  //        'Content-Type': 'application/json',
-  //   },
-  // ));
 
   final Dio _dio = Dio(
     BaseOptions(
-      baseUrl: 'https://api.mothertonguetranslator.com/api',
+
+      // https://language-backend-f9qf.onrender.com/api/subscriptions/verify
+      baseUrl:'https://api.mothertonguetranslator.com/api',
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {
@@ -38,20 +29,20 @@ class ApiService {
     error: true,
   ));
 
+
   final StorageService _storage = Get.find<StorageService>();
 
-
   Future<Response> login(String email, String password) async {
-    try {
 
+    try {
       return await _dio.post('/auth/login', data: {
         'email': email,
         'password': password,
       });
-
     } on DioException catch (e) {
       throw e.response?.data['message'] ?? "Connection Error";
     }
+
   }
 
   Future<Response> resetPassword(String email) async {
@@ -60,7 +51,6 @@ class ApiService {
       return await _dio.post('/auth/forgot-password', data: {
         'email': email,
       });
-
     } on DioException catch (e) {
       throw e.response?.data['message'] ?? "Connection Error";
     }
@@ -82,8 +72,8 @@ class ApiService {
 
   Future<Profile?> fetchProfile() async {
     try {
-     String? token= await _storage.getAuthToken();
 
+      String? token= await _storage.getAuthToken();
       final res = await _dio.get(
         "/auth/profile",
         options: Options(
@@ -101,7 +91,6 @@ class ApiService {
       return null;
     }
   }
-
   Future<Response> signUp(Map<String, dynamic> data) async {
     try {
       final response = await _dio.post("/auth/signup", data: data);
@@ -115,5 +104,20 @@ class ApiService {
     }
   }
 
+  /// verify Subscription
+  Future<Response> verifySubscription(Map<String,dynamic> data) async {
+    try {
+
+      final response = await _dio.post("/subscriptions/verify",data: data);
+      print("SIGNUP STATUS: ${response.statusCode}");
+      print("SIGNUP BODY: ${response.data}");
+
+      return response;
+    } on DioException catch (e) {
+      print("STATUS CODE: ${e.response?.statusCode}");
+      print("ERROR BODY: ${e.response?.data}");
+      rethrow;
+    }
+  }
 
 }

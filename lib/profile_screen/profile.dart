@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:language_translator_app/profile_screen/profile_Controller.dart' show ProfileController;
 import 'package:language_translator_app/service/storage_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../app_routes.dart';
+import '../payment/subscription_screen.dart';
 import 'model/profile.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -38,9 +40,7 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 _buildStatusBadge(user?.plan?.toString(),isPremium),
-
                 const SizedBox(height: 30),
-
                 _buildSectionTitle("Account Settings"),
 
                 // _buildProfileItem(
@@ -48,10 +48,11 @@ class ProfileScreen extends StatelessWidget {
                 //   color: Colors.amber,
                 //   title: isPremium ? "Subscription Active" : "Upgrade to Premium",
                 //   subtitle: isPremium ? "You are a Pro member" : "Remove ads & unlock features",
-                //   onTap: () {
-                //
+                //   onTap: () async {
+                //   await Get.to(SubscriptionScreen());
                 //   },
                 // ),
+
                 _buildProfileItem(
                   icon: Icons.history,
                   color: Colors.purple,
@@ -86,12 +87,83 @@ class ProfileScreen extends StatelessWidget {
                   },
                 ),
 
+                const SizedBox(height: 20),
+                _buildProfileItem(
+                  icon: Icons.delete,
+                  color: Colors.red,
+                  title: "Delete Account",
+                  onTap: () async {
+
+                     _showDeleteConfirmation(context);
+                  },
+                ),
                 const SizedBox(height: 40),
               ],
             ),
           ),
         );
       }),
+    );
+  }
+  void _showReturnMessage(BuildContext context) {
+    // Show message when user comes back to app
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please log out after completing account deletion'),
+          backgroundColor: Colors.orange,
+          duration: Duration(seconds: 6),
+        ),
+      );
+    });
+  }
+  void _showDeleteConfirmation(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text(
+            'Delete Account',
+            style: TextStyle(color: Colors.red),
+          ),
+          content: const Text(
+            'Are you sure you want to delete your account? This action cannot be undone.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () async {
+                try {
+                  Navigator.pop(context);
+                  final Uri url = Uri.parse('https://admin.mothertonguetranslator.com/delete-account');
+                  // First, try to check if we can launch
+                  final bool canLaunch = await canLaunchUrl(url);
+
+                  if(canLaunch) {
+                    final bool success = await launchUrl(
+                      url,
+                      mode: LaunchMode.externalApplication,
+                    );
+                    if(!success) {
+                       //If external mode fails, try platform default
+                      await launchUrl(url, mode: LaunchMode.platformDefault);
+                    }
+                    _showReturnMessage(context);
+                  }
+                } catch (e) {
+                  print('Error launching URL: $e');
+                }
+
+              },
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              child: const Text('Okay'),
+            ),
+          ],
+        );
+      },
     );
   }
 

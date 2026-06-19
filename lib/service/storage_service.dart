@@ -75,6 +75,16 @@ class StorageService extends GetxService {
   }
 
 
+  Future<void> saveUserPremiumStatus(bool isPremium, String expiryDate) async {
+    await _prefs.setBool('is_premium', isPremium);
+    // Optional: Cache expiration date to verify offline
+    await _prefs.setString('premium_expires_at', expiryDate);
+  }
+
+  Future<bool?> getUserPremiumStatus() async {
+    return _prefs.getBool("is_premium");
+  }
+
   /// Save login status and optional auth token.
   Future<void> saveLoginStatus(bool isLoggedIn, {String? token}) async {
     await _prefs.setBool(_isLoggedInKey, isLoggedIn);

@@ -130,20 +130,19 @@ class SignUpView extends GetView<SignUpController> {
                         _genderOption("Female", "female", Icons.female),
                       ],
                     )),
-                    const SizedBox(height: 20),
 
-                    _buildLabel("DATE OF BIRTH"),
-
-                    Obx(() => AppTextField(
-                      controller: controller.dobController,
-                      hint: 'YYYY-MM-DD',
-                      readOnly: true,
-                      onTap: () => openDatePickerBottomSheet(
-                          context: context,
-                          onDateSelected: (date) =>
-                          controller.dobController.text = date),
-                      errorText: controller.dobError.value,
-                    )),
+                    // const SizedBox(height: 20),
+                    // _buildLabel("DATE OF BIRTH"),
+                    // Obx(() => AppTextField(
+                    //   controller: controller.dobController,
+                    //   hint: 'YYYY-MM-DD',
+                    //   readOnly: true,
+                    //   onTap: () => openDatePickerBottomSheet(
+                    //       context: context,
+                    //       onDateSelected: (date) =>
+                    //       controller.dobController.text = date),
+                    //   errorText: controller.dobError.value,
+                    // )),
 
                     const SizedBox(height: 20),
 

@@ -1,17 +1,15 @@
 name: language_translator_app
 description: "A complete AI Language Translator app with Voice, Text, and OCR."
-version: 11.0.0+11
+version: 15.0.0+15
 publish_to: 'none'
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.13.1
-
 
 dependencies:
   flutter:
@@ -21,17 +19,12 @@ dependencies:
   dio: ^5.9.2
   get: ^4.7.3
   shared_preferences: ^2.2.2
-# google_mlkit_text_recognition: ^0.11.0
   google_mlkit_text_recognition: ^0.15.1
   google_mlkit_object_detection: ^0.15.1
   google_mlkit_image_labeling: ^0.14.2
   speech_to_text: ^7.3.0
   flutter_tts: ^4.2.5
-# purchases_flutter: ^10.0.1
-# camera: ^0.10.5+9
   camera: ^0.11.0
-# camera: ^0.10.0
-# camera: ^0.10.5+9
   flutter_native_splash: ^2.4.1
   avatar_glow: ^3.0.1
   provider: ^6.1.1
@@ -39,9 +32,11 @@ dependencies:
   firebase_core: ^4.0.0
   firebase_crashlytics: ^5.0.0
   fluttertoast: ^9.0.0
-# camera_avfoundation: ^0.9.17+4
   hive_flutter: ^1.1.0
   intl: ^0.20.2
+  url_launcher: ^6.3.1
+  in_app_purchase: ^3.1.13    # iOS
+#  flutter_stripe: ^10.1.1     # Android
 flutter:
   uses-material-design: true
   config:
@@ -50,7 +45,6 @@ flutter:
     - assets/images/final_logo.png
     # or simply:
     - assets/images/
-
 flutter_native_splash:
   color: "#F6E9DC"
   # image: assets/images/mainLogo.png  <-- DELETE OR COMMENT THIS OUT

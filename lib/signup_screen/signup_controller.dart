@@ -68,7 +68,7 @@ class SignUpController extends GetxController {
         "name": nameController.text.trim(),
         "email": emailController.text.trim(),
         "gender": selectedGender.value,
-        "dob": dobController.text.trim(),
+        // "dob": dobController.text.trim(),
         "password": passwordController.text.trim(),
       };
       print("SENDING DATA: $signupData");
